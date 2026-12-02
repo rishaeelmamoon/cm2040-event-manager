@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="/" class="brand">Lumen</a>
+        <nav>
+            <a href="/organiser">Organiser</a>
+            <a href="/attendee">Attendee</a>
+        </nav>
+    </header>
+    <main class="form-shell">
+        <section class="form-header">
+            <p class="eyebrow">Site Settings Page</p>
+            <h1>Site settings</h1>
+            <p>Update the name and description shown across the event manager.</p>
+        </section>
+
+        <% if (error) { %>
+            <p class="notice error"><%= error %></p>
+        <% } %>
+
+        <form class="editor-form" method="post" action="/organiser/settings">
+            <label>
+                Site name
+                <input type="text" name="site_name" value="<%= settings.site_name %>" required>
+            </label>
+            <label>
+                Site description
+                <textarea name="site_description" rows="5" required><%= settings.site_description %></textarea>
+            </label>
+            <div class="form-actions">
+                <a class="text-link" href="/organiser">Back</a>
+                <button class="action-button" type="submit">Save settings</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

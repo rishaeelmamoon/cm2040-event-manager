@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="/" class="brand">Lumen</a>
+        <nav>
+            <a href="/organiser">Organiser</a>
+            <a href="/attendee">Attendee</a>
+        </nav>
+    </header>
+    <main class="page-shell">
+        <section class="hero analytics-hero">
+            <div>
+                <p class="eyebrow">Extension</p>
+                <h1>Booking dashboard</h1>
+                <p>Persistent booking records, event performance, revenue, and remaining capacity for organiser review.</p>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">Performance</p>
+                <h2>Event summary</h2>
+            </div>
+        </section>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Status</th>
+                        <th>Bookings</th>
+                        <th>Tickets sold</th>
+                        <th>Remaining</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% events.forEach(function(event) { %>
+                        <tr>
+                            <td><%= event.title %></td>
+                            <td><%= event.status %></td>
+                            <td><%= event.booking_count %></td>
+                            <td><%= event.full_sold + event.concession_sold %></td>
+                            <td><%= event.full_available + event.concession_available %></td>
+                            <td>£<%= poundsFromPence(event.revenue_pence) %></td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">Audit trail</p>
+                <h2>Recent bookings</h2>
+            </div>
+        </section>
+
+        <div class="booking-list">
+            <% if (bookings.length === 0) { %>
+                <p class="empty-state">No bookings have been made yet.</p>
+            <% } %>
+            <% bookings.forEach(function(booking) { %>
+                <article class="booking-row">
+                    <div>
+                        <strong><%= booking.attendee_name %></strong>
+                        <span><%= booking.title %> - <%= booking.event_date.replace("T", " ") %></span>
+                    </div>
+                    <span><%= booking.tickets %></span>
+                    <strong>£<%= poundsFromPence(booking.total_pence) %></strong>
+                    <small><%= booking.booked_at %></small>
+                </article>
+            <% }); %>
+        </div>
+    </main>
+</body>
+</html>

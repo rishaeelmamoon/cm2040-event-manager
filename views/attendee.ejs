@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <header class="topbar attendee-topbar">
+        <a href="/" class="brand">Lumen</a>
+        <nav>
+            <a href="/organiser">Organiser</a>
+        </nav>
+    </header>
+    <main>
+        <section class="public-hero">
+            <p class="eyebrow">Attendee Home Page</p>
+            <h1><%= settings.site_name %></h1>
+            <p><%= settings.site_description %></p>
+        </section>
+
+        <section class="public-list">
+            <% if (events.length === 0) { %>
+                <p class="empty-state">There are no published events available.</p>
+            <% } %>
+            <% events.forEach(function(event) { %>
+                <a class="public-event" href="/attendee/events/<%= event.event_id %>">
+                    <span class="date-badge"><%= event.event_date.replace("T", " ") %></span>
+                    <div>
+                        <h2><%= event.title %></h2>
+                        <p><%= event.description %></p>
+                    </div>
+                    <strong><%= event.full_available + event.concession_available %> tickets left</strong>
+                </a>
+            <% }); %>
+        </section>
+    </main>
+</body>
+</html>

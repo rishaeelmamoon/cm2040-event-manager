@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <header class="topbar attendee-topbar">
+        <a href="/" class="brand">Lumen</a>
+        <nav>
+            <a href="/attendee">Events</a>
+            <a href="/organiser">Organiser</a>
+        </nav>
+    </header>
+    <main class="detail-shell">
+        <section class="detail-hero">
+            <p class="eyebrow">Attendee Event Page</p>
+            <h1><%= event.title %></h1>
+            <p><%= event.description %></p>
+            <span class="date-badge"><%= event.event_date.replace("T", " ") %></span>
+        </section>
+
+        <section class="booking-panel">
+            <% if (error) { %>
+                <p class="notice error"><%= error %></p>
+            <% } %>
+            <% if (success) { %>
+                <p class="notice success"><%= success %></p>
+            <% } %>
+
+            <div class="ticket-summary">
+                <div>
+                    <span>Full price</span>
+                    <strong>£<%= event.full_price %></strong>
+                    <small><%= event.full_available %> available</small>
+                </div>
+                <div>
+                    <span>Concession</span>
+                    <strong>£<%= event.concession_price %></strong>
+                    <small><%= event.concession_available %> available</small>
+                </div>
+            </div>
+
+            <form class="editor-form compact" method="post" action="/attendee/events/<%= event.event_id %>/book">
+                <label>
+                    Your name
+                    <input type="text" name="attendee_name" required>
+                </label>
+                <div class="ticket-editor">
+                    <label>
+                        Full-price tickets
+                        <input type="number" name="full_quantity" min="0" max="<%= event.full_available %>" value="0" required>
+                    </label>
+                    <label>
+                        Concession tickets
+                        <input type="number" name="concession_quantity" min="0" max="<%= event.concession_available %>" value="0" required>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <a class="text-link" href="/attendee">Back</a>
+                    <button class="action-button" type="submit">Book</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+    <header class="topbar">
+        <a href="/" class="brand">Lumen</a>
+        <nav>
+            <a href="/attendee">Attendee</a>
+            <a href="/organiser/bookings">Bookings</a>
+            <a href="/organiser/settings">Settings</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="hero organiser-hero">
+            <div>
+                <p class="eyebrow">Organiser Home Page</p>
+                <h1><%= settings.site_name %></h1>
+                <p><%= settings.site_description %></p>
+            </div>
+            <form method="post" action="/organiser/events/create">
+                <button class="action-button" type="submit">Create New Event</button>
+            </form>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">Live catalogue</p>
+                <h2>Published events</h2>
+            </div>
+            <a class="text-link" href="/organiser/bookings">View booking dashboard</a>
+        </section>
+
+        <div class="event-grid">
+            <% if (publishedEvents.length === 0) { %>
+                <p class="empty-state">No published events yet.</p>
+            <% } %>
+            <% publishedEvents.forEach(function(event) { %>
+                <article class="event-card">
+                    <div class="card-topline">
+                        <span class="status-dot published">Published</span>
+                        <span><%= event.event_date.replace("T", " ") %></span>
+                    </div>
+                    <h3><%= event.title %></h3>
+                    <p><%= event.description %></p>
+                    <dl class="stats-list">
+                        <div><dt>Full price</dt><dd><%= event.full_quantity %> at £<%= event.full_price %></dd></div>
+                        <div><dt>Concession</dt><dd><%= event.concession_quantity %> at £<%= event.concession_price %></dd></div>
+                        <div><dt>Created</dt><dd><%= event.created_at %></dd></div>
+                        <div><dt>Published</dt><dd><%= event.published_at %></dd></div>
+                    </dl>
+                    <div class="card-actions">
+                        <a href="/attendee/events/<%= event.event_id %>">Sharing link</a>
+                        <form method="post" action="/organiser/events/<%= event.event_id %>/delete">
+                            <button class="danger-button" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </article>
+            <% }); %>
+        </div>
+
+        <section class="section-heading">
+            <div>
+                <p class="eyebrow">Work in progress</p>
+                <h2>Draft events</h2>
+            </div>
+        </section>
+
+        <div class="event-grid">
+            <% if (draftEvents.length === 0) { %>
+                <p class="empty-state">No draft events waiting for review.</p>
+            <% } %>
+            <% draftEvents.forEach(function(event) { %>
+                <article class="event-card draft-card">
+                    <div class="card-topline">
+                        <span class="status-dot draft">Draft</span>
+                        <span><%= event.event_date.replace("T", " ") %></span>
+                    </div>
+                    <h3><%= event.title %></h3>
+                    <p><%= event.description %></p>
+                    <dl class="stats-list">
+                        <div><dt>Full price</dt><dd><%= event.full_quantity %> at £<%= event.full_price %></dd></div>
+                        <div><dt>Concession</dt><dd><%= event.concession_quantity %> at £<%= event.concession_price %></dd></div>
+                        <div><dt>Created</dt><dd><%= event.created_at %></dd></div>
+                        <div><dt>Published</dt><dd>Not yet published</dd></div>
+                    </dl>
+                    <div class="card-actions">
+                        <a href="/organiser/events/<%= event.event_id %>/edit">Edit</a>
+                        <form method="post" action="/organiser/events/<%= event.event_id %>/publish">
+                            <button class="small-button" type="submit">Publish</button>
+                        </form>
+                        <form method="post" action="/organiser/events/<%= event.event_id %>/delete">
+                            <button class="danger-button" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </article>
+            <% }); %>
+        </div>
+    </main>
+</body>
+</html>
